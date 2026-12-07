@@ -1,27 +1,44 @@
 <?php
 $page_title = "Contact Us - WellCare";
 require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/config/database.php';   // <-- NEW
 
-// Simple PHP-side message (no DB yet — Phase 3 ma save garne)
 $formMessage = '';
 $formError = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = trim($_POST['name'] ?? '');
-    $email = trim($_POST['email'] ?? '');
+    $name    = trim($_POST['name'] ?? '');
+    $email   = trim($_POST['email'] ?? '');
     $subject = trim($_POST['subject'] ?? '');
     $message = trim($_POST['message'] ?? '');
 
-    // Server-side validation (client-side pani cha)
+    // Server-side validation
     if ($name === '' || $email === '' || $subject === '' || $message === '') {
         $formError = 'Please fill in all fields.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $formError = 'Please enter a valid email address.';
     } elseif (strlen($name) < 2 || strlen($name) > 100) {
         $formError = 'Name must be between 2 and 100 characters.';
+    } elseif (strlen($message) < 10) {
+        $formError = 'Message must be at least 10 characters.';
     } else {
-        // TODO Phase 3: Save to contact_messages table via PDO
-        $formMessage = 'Thank you, ' . htmlspecialchars($name) . '! Your message has been received. We will get back to you shortly.';
+        try {
+            $sql = "INSERT INTO contact_messages (name, email, subject, message)
+                    VALUES (:name, :email, :subject, :message)";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':name'    => $name,
+                ':email'   => $email,
+                ':subject' => $subject,
+                ':message' => $message,
+            ]);
+            $formMessage = 'Thank you, ' . htmlspecialchars($name) . '! Your message has been received. We will get back to you shortly.';
+            // Clear form fields after successful save
+            $_POST = [];
+        } catch (PDOException $e) {
+            $formError = 'Sorry, something went wrong while saving your message. Please try again later.';
+            // For debugging: error_log($e->getMessage());
+        }
     }
 }
 ?>
