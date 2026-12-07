@@ -1,8 +1,9 @@
-/* 
- * WellCare - Premium Landing Page Styles
- * Brand Colors: Primary (#00B894), Dark Teal (#087F70), Background (#F5FAF9)
- */
+/* ============================================================
+   WELLCARE – Smart Clinic Management System
+   Master Stylesheet (Fully Responsive – Phase 2 Final)
+   ============================================================ */
 
+/* ---------- 1. CSS VARIABLES ---------- */
 :root {
     --primary-color: #00B894;
     --dark-teal: #087F70;
@@ -10,54 +11,73 @@
     --text-dark: #172B2A;
     --text-muted: #71817F;
     --primary-light: #E0F7F2;
+    --card-border: #EAF3F1;
+    --light-muted: #B8C5C3;
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.1);
 }
+
+/* ---------- 2. BASE ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
     font-family: 'Inter', sans-serif;
     background-color: var(--bg-color);
     color: var(--text-dark);
     overflow-x: hidden;
+    line-height: 1.6;
 }
 
-/* Typography & Colors */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a { text-decoration: none; }
+
+/* ---------- 3. COLOR HELPERS ---------- */
 .text-primary-custom { color: var(--primary-color) !important; }
 .text-dark-custom { color: var(--text-dark) !important; }
 .text-muted-custom { color: var(--text-muted) !important; }
+.text-light-muted { color: var(--light-muted) !important; }
 .bg-primary-light { background-color: var(--primary-light) !important; }
 
-/* Buttons */
+/* ---------- 4. BUTTONS ---------- */
 .btn-primary-custom {
     background-color: var(--primary-color);
-    color: white;
+    color: #fff;
     border: none;
     padding: 10px 24px;
     border-radius: 8px;
     font-weight: 500;
     transition: all 0.3s ease;
 }
-
 .btn-primary-custom:hover {
     background-color: var(--dark-teal);
-    color: white;
+    color: #fff;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 184, 148, 0.3);
+    box-shadow: 0 6px 16px rgba(0, 184, 148, 0.3);
 }
 
 .btn-outline-custom {
     border: 2px solid var(--primary-color);
     color: var(--primary-color);
+    background: transparent;
     padding: 8px 22px;
     border-radius: 8px;
     font-weight: 500;
     transition: all 0.3s ease;
 }
-
 .btn-outline-custom:hover {
     background-color: var(--primary-color);
-    color: white;
+    color: #fff;
 }
 
-/* Navbar */
+/* ---------- 5. NAVBAR ---------- */
 .navbar {
     padding: 15px 0;
     transition: all 0.3s ease;
@@ -66,9 +86,7 @@ body {
     font-size: 1.5rem;
     color: var(--text-dark);
 }
-.navbar-brand:hover {
-    color: var(--primary-color);
-}
+.navbar-brand:hover { color: var(--primary-color); }
 .nav-link {
     color: var(--text-dark);
     margin: 0 10px;
@@ -78,40 +96,35 @@ body {
     color: var(--primary-color) !important;
 }
 
-/* Hero Section */
+/* ---------- 6. HERO SECTION ---------- */
 .hero-section {
     background: linear-gradient(135deg, #FFFFFF 0%, var(--bg-color) 100%);
     position: relative;
-    padding-top: 80px; /* Offset for fixed navbar */
+    padding-top: 80px;
 }
 
 .main-hero-img {
     max-width: 90%;
     border-radius: 20px;
-    border: 8px solid white;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    border: 8px solid #fff;
+    box-shadow: var(--shadow-md);
 }
 
-/* Floating Cards */
 .floating-card {
     position: absolute;
     z-index: 10;
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     transition: transform 0.3s ease;
 }
-
-.floating-card:hover {
-    transform: translateY(-5px);
-}
+.floating-card:hover { transform: translateY(-5px); }
 
 .card-1 {
     top: 10%;
     left: 0%;
     animation: float 6s ease-in-out infinite;
 }
-
 .card-2 {
     bottom: 15%;
     right: 0%;
@@ -119,16 +132,251 @@ body {
 }
 
 @keyframes float {
-    0% { transform: translateY(0px); }
+    0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-10px); }
-    100% { transform: translateY(0px); }
 }
 
-/* Responsive Tweaks */
+/* ---------- 7. PAGE HERO (About/Services/Doctors/Contact) ---------- */
+.page-hero {
+    padding: 180px 0 60px;
+    background: linear-gradient(135deg, #FFFFFF 0%, var(--bg-color) 100%);
+}
+
+/* ---------- 8. CARDS ---------- */
+.info-card {
+    border: 1px solid var(--card-border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.info-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md) !important;
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.service-card {
+    border-top: 4px solid transparent;
+    transition: all 0.3s ease;
+}
+.service-card:hover { border-top-color: var(--primary-color); }
+
+/* ---------- 9. DOCTOR CARDS ---------- */
+.doctor-card {
+    border: 1px solid var(--card-border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.doctor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.doctor-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+}
+
+.doctor-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.doctor-card:hover .doctor-img { transform: scale(1.06); }
+
+.status-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    backdrop-filter: blur(6px);
+}
+.status-available {
+    background: rgba(0, 184, 148, 0.15);
+    color: var(--dark-teal);
+}
+.status-busy {
+    background: rgba(255, 87, 87, 0.15);
+    color: #C0392B;
+}
+
+/* ---------- 10. FOOTER ---------- */
+.footer-section {
+    background-color: var(--text-dark);
+    padding: 60px 0 20px;
+}
+.footer-links li { margin-bottom: 8px; }
+.footer-links a {
+    color: var(--light-muted);
+    transition: color 0.2s;
+    font-size: 0.95rem;
+}
+.footer-links a:hover { color: var(--primary-color); }
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--light-muted);
+    transition: all 0.3s ease;
+}
+.social-icon:hover {
+    background: var(--primary-color);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* ============================================================
+   11. RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* ---------- Large Tablets & Small Laptops (≤ 991px) ---------- */
 @media (max-width: 991.98px) {
-    .hero-section { text-align: center; padding-top: 100px; }
+    .navbar-collapse {
+        background: #fff;
+        padding: 16px;
+        border-radius: 12px;
+        margin-top: 10px;
+        box-shadow: var(--shadow-md);
+    }
+    .nav-link { margin: 6px 0; }
+
+    .hero-section {
+        padding-top: 110px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
     .hero-text { padding: 0 15px; }
+    .hero-text .display-3 { font-size: clamp(2rem, 5vw, 2.8rem); }
+    .hero-text .lead { padding-right: 0 !important; }
     .hero-text .d-flex { justify-content: center; }
     .hero-text .border-top { justify-content: center; }
-    .floating-card { display: none !important; } /* Hide on mobile to avoid clutter */
+
+    .main-hero-img { max-width: 75%; margin: 30px auto 0; }
+    .floating-card { display: none !important; }
+
+    .page-hero { padding: 140px 0 50px; }
+    .page-hero .display-4 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+
+    .doctor-img-wrapper { height: 240px; }
+
+    .footer-section { text-align: center; }
+    .social-icon { margin: 0 auto; }
+    .footer-section .d-flex { justify-content: center; }
+}
+
+/* ---------- Tablets & Large Phones (≤ 767px) ---------- */
+@media (max-width: 767.98px) {
+    .hero-text .display-3 { font-size: 2rem; }
+    .hero-text .lead { font-size: 1rem; }
+    .hero-text .d-flex.gap-4 { gap: 1.2rem !important; flex-wrap: wrap; }
+    .hero-text .d-flex.gap-4 h4 { font-size: 1.25rem; }
+
+    .main-hero-img { max-width: 90%; }
+
+    .page-hero { padding: 120px 0 40px; }
+    .page-hero .display-4 { font-size: 1.9rem; }
+    .page-hero .lead { font-size: 1rem; padding: 0 10px; }
+
+    .btn-lg { padding: 10px 20px; font-size: 0.95rem; }
+
+    .info-card { padding: 20px !important; }
+    .info-card h3 { font-size: 1.4rem; }
+    .info-card h5 { font-size: 1.05rem; }
+
+    .doctor-img-wrapper { height: 220px; }
+
+    footer .footer-links li { margin-bottom: 6px; }
+}
+
+/* ---------- Small Phones (≤ 575px) ---------- */
+@media (max-width: 575.98px) {
+    body { font-size: 0.95rem; }
+    .navbar-brand { font-size: 1.25rem; }
+
+    .hero-text .display-3 {
+        font-size: 1.75rem;
+        line-height: 1.2;
+    }
+    .hero-text .badge { font-size: 0.7rem; }
+
+    .hero-text .d-flex.gap-3 {
+        flex-direction: column;
+        width: 100%;
+    }
+    .hero-text .d-flex.gap-3 a {
+        width: 100%;
+        text-align: center;
+    }
+    .hero-text .border-top {
+        flex-wrap: wrap;
+        gap: 1rem !important;
+    }
+
+    .main-hero-img {
+        max-width: 100%;
+        border-width: 4px;
+    }
+
+    .page-hero { padding: 110px 0 30px; }
+    .page-hero .display-4 { font-size: 1.6rem; }
+
+    .info-card { padding: 16px !important; }
+    .icon-circle { width: 50px; height: 50px; }
+    .icon-circle .fs-3 { font-size: 1.5rem !important; }
+
+    .doctor-img-wrapper { height: 200px; }
+
+    .btn-primary-custom, .btn-outline-custom {
+        width: 100%;
+        margin-bottom: 8px;
+        padding: 12px 20px;
+    }
+
+    .footer-section { padding: 40px 0 15px; }
+
+    .page-hero .badge, .hero-text .badge {
+        font-size: 0.68rem;
+        padding: 6px 12px !important;
+    }
+
+    /* Contact form */
+    form .btn-lg { width: 100%; }
+}
+
+/* ---------- Very Small Devices (≤ 375px) ---------- */
+@media (max-width: 375px) {
+    .hero-text .display-3 { font-size: 1.5rem; }
+    .page-hero .display-4 { font-size: 1.4rem; }
+    .navbar-brand { font-size: 1.1rem; }
+    .info-card { padding: 14px !important; }
+    .doctor-img-wrapper { height: 180px; }
+}
+
+/* ---------- Landscape Phones ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero-section, .page-hero { min-height: auto; padding-top: 100px; }
+    .floating-card { display: none !important; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+    .navbar, .footer-section, .floating-card { display: none !important; }
+    body { background: #fff; }
 }
