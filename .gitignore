@@ -1,0 +1,11 @@
+# Ignore OS generated files
+.DS_Store
+Thumbs.db
+
+# Ignore Laragon/IDE files
+.vscode/
+.idea/
+
+# Ignore future sensitive files
+config.php
+.env

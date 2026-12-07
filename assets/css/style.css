@@ -1,0 +1,134 @@
+/* 
+ * WellCare - Premium Landing Page Styles
+ * Brand Colors: Primary (#00B894), Dark Teal (#087F70), Background (#F5FAF9)
+ */
+
+:root {
+    --primary-color: #00B894;
+    --dark-teal: #087F70;
+    --bg-color: #F5FAF9;
+    --text-dark: #172B2A;
+    --text-muted: #71817F;
+    --primary-light: #E0F7F2;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+/* Typography & Colors */
+.text-primary-custom { color: var(--primary-color) !important; }
+.text-dark-custom { color: var(--text-dark) !important; }
+.text-muted-custom { color: var(--text-muted) !important; }
+.bg-primary-light { background-color: var(--primary-light) !important; }
+
+/* Buttons */
+.btn-primary-custom {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+    background-color: var(--dark-teal);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 184, 148, 0.3);
+}
+
+.btn-outline-custom {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 22px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-custom:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    padding: 15px 0;
+    transition: all 0.3s ease;
+}
+.navbar-brand {
+    font-size: 1.5rem;
+    color: var(--text-dark);
+}
+.navbar-brand:hover {
+    color: var(--primary-color);
+}
+.nav-link {
+    color: var(--text-dark);
+    margin: 0 10px;
+    transition: color 0.2s;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #FFFFFF 0%, var(--bg-color) 100%);
+    position: relative;
+    padding-top: 80px; /* Offset for fixed navbar */
+}
+
+.main-hero-img {
+    max-width: 90%;
+    border-radius: 20px;
+    border: 8px solid white;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+/* Floating Cards */
+.floating-card {
+    position: absolute;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: transform 0.3s ease;
+}
+
+.floating-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-1 {
+    top: 10%;
+    left: 0%;
+    animation: float 6s ease-in-out infinite;
+}
+
+.card-2 {
+    bottom: 15%;
+    right: 0%;
+    animation: float 5s ease-in-out infinite 1s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Responsive Tweaks */
+@media (max-width: 991.98px) {
+    .hero-section { text-align: center; padding-top: 100px; }
+    .hero-text { padding: 0 15px; }
+    .hero-text .d-flex { justify-content: center; }
+    .hero-text .border-top { justify-content: center; }
+    .floating-card { display: none !important; } /* Hide on mobile to avoid clutter */
+}
