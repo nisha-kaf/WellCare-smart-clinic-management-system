@@ -13,7 +13,7 @@
 $db_host = '127.0.0.1';
 $db_name = 'wellcare_db';
 $db_user = 'root';
-$db_pass = '';           // Laragon default: empty password
+$db_pass = 'Nisha@321';           // Laragon default: empty password
 $db_charset = 'utf8mb4';
 
 // ---- DSN ----
