@@ -380,3 +380,93 @@ a { text-decoration: none; }
     .navbar, .footer-section, .floating-card { display: none !important; }
     body { background: #fff; }
 }
+
+
+
+/* ============================
+   PHASE 5 – Patient Module
+   ============================ */
+
+/* Sidebar nav */
+.patient-nav-link {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background 0.2s, color 0.2s;
+}
+.patient-nav-link:hover {
+    background: var(--primary-light);
+    color: var(--dark-teal);
+}
+.patient-nav-link.active {
+    background: var(--primary-color);
+    color: #fff;
+}
+.text-danger-custom { color: #C0392B !important; }
+.text-danger-custom:hover { background: #FFE0E0; color: #A72B2B !important; }
+
+/* Stat card */
+.stat-card {
+    border: 1px solid var(--card-border);
+    transition: transform 0.2s ease;
+}
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Token pill */
+.token-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--primary-light);
+    color: var(--dark-teal);
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* Appointment status badge */
+.appt-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Quick action card */
+.quick-action {
+    transition: transform 0.2s ease;
+    color: inherit;
+}
+.quick-action:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg) !important;
+}
+
+/* Mobile — sidebar becomes horizontal tabs */
+@media (max-width: 991.98px) {
+    .patient-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .patient-nav li {
+        flex: 1 1 auto;
+    }
+    .patient-nav .border-top {
+        flex-basis: 100%;
+        border-top: none !important;
+        padding-top: 0 !important;
+    }
+    .patient-nav-link {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        justify-content: center;
+    }
+}
