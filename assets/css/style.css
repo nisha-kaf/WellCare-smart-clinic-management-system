@@ -470,3 +470,5 @@ a { text-decoration: none; }
         justify-content: center;
     }
 }
+/* PHASE 6 – Doctor module tweaks */
+.rx-row input { font-size: 0.85rem; }

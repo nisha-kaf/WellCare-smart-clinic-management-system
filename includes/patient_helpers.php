@@ -3,7 +3,7 @@
  * includes/patient_helpers.php
  * Reusable helpers for patient module
  */
-
+require_once __DIR__ . '/common_helpers.php';
 /**
  * Get the patients.id for the currently logged-in patient user
  */
@@ -77,21 +77,6 @@ function get_active_doctors(PDO $pdo): array {
     return $pdo->query($sql)->fetchAll();
 }
 
-/**
- * Appointment status badge HTML
- */
-function appointment_badge(string $status): string {
-    $map = [
-        'pending'   => ['bg' => '#FFF4D6', 'color' => '#946200', 'label' => 'Pending'],
-        'confirmed' => ['bg' => '#D6F1FF', 'color' => '#005F87', 'label' => 'Confirmed'],
-        'completed' => ['bg' => '#D6FFE7', 'color' => '#086B44', 'label' => 'Completed'],
-        'cancelled' => ['bg' => '#FFE0E0', 'color' => '#A72B2B', 'label' => 'Cancelled'],
-        'no_show'   => ['bg' => '#EEE', 'color' => '#555', 'label' => 'No Show'],
-    ];
-    $b = $map[$status] ?? ['bg' => '#EEE', 'color' => '#555', 'label' => ucfirst($status)];
-    return '<span class="appt-badge" style="background:' . $b['bg'] . ';color:' . $b['color'] . ';">'
-        . htmlspecialchars($b['label']) . '</span>';
-}
 
 /**
  * Can this appointment be cancelled?
