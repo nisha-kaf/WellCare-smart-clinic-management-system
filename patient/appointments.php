@@ -1,6 +1,7 @@
 <?php
 $page_title = "My Appointments - WellCare";
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/csrf.php';
 require_role('patient');
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/patient_helpers.php';

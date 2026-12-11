@@ -27,7 +27,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
                 <span class="badge bg-primary-light text-primary-custom mb-2 px-3 py-2 rounded-pill">Doctor Portal</span>
-                <h1 class="fw-bold text-dark-custom mb-1">Welcome, <?php echo htmlspecialchars($doctor['doctor_name']); ?></h1>
+                <h1 class="fw-bold text-dark-custom mb-1">Welcome, Dr. <?php echo htmlspecialchars($doctor['doctor_name']); ?></h1>
                 <p class="text-muted-custom mb-0">
                     <?php echo htmlspecialchars($doctor['specialization']); ?> •
                     <?php echo (int)$doctor['experience_years']; ?> yrs experience
