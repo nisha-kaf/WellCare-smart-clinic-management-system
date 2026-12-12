@@ -166,3 +166,100 @@ function admin_specialization_doctor_count(PDO $pdo, int $specId): int {
     $stmt->execute([':id' => $specId]);
     return (int) $stmt->fetchColumn();
 }
+
+/**
+ * Get all appointments with optional filters (admin view)
+ */
+function admin_get_appointments(
+    PDO $pdo,
+    ?string $from = null,
+    ?string $to = null,
+    ?string $status = null,
+    ?int $doctorId = null,
+    ?int $patientId = null,
+    string $search = ''
+): array {
+    $sql = "SELECT a.*,
+                   pu.full_name AS patient_name, pu.email AS patient_email,
+                   du.full_name AS doctor_name,
+                   s.name AS specialization
+            FROM appointments a
+            JOIN patients p ON a.patient_id = p.id
+            JOIN users pu ON p.user_id = pu.id
+            JOIN doctors d ON a.doctor_id = d.id
+            JOIN users du ON d.user_id = du.id
+            JOIN specializations s ON d.specialization_id = s.id
+            WHERE 1=1";
+    $params = [];
+
+    if ($from) { $sql .= " AND a.appointment_date >= :from"; $params[':from'] = $from; }
+    if ($to)   { $sql .= " AND a.appointment_date <= :to";   $params[':to']   = $to; }
+    if ($status) { $sql .= " AND a.status = :status"; $params[':status'] = $status; }
+    if ($doctorId) { $sql .= " AND a.doctor_id = :did"; $params[':did'] = $doctorId; }
+    if ($patientId) { $sql .= " AND a.patient_id = :pid"; $params[':pid'] = $patientId; }
+    if ($search !== '') {
+        $sql .= " AND (pu.full_name LIKE :pname OR du.full_name LIKE :dname OR pu.email LIKE :pemail)";
+        $like = '%' . $search . '%';
+        $params[':pname']  = $like;
+        $params[':dname']  = $like;
+        $params[':pemail'] = $like;
+    }
+
+    $sql .= " ORDER BY a.appointment_date DESC, a.appointment_time DESC LIMIT 300";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    return $stmt->fetchAll();
+}
+
+/**
+ * Get single appointment (admin view)
+ */
+function admin_get_appointment(PDO $pdo, int $apptId): ?array {
+    $sql = "SELECT a.*,
+                   pu.full_name AS patient_name, pu.email AS patient_email, pu.phone AS patient_phone,
+                   p.gender, p.blood_group, p.id AS patient_row_id,
+                   du.full_name AS doctor_name, du.email AS doctor_email,
+                   d.id AS doctor_row_id, d.consultation_fee,
+                   s.name AS specialization
+            FROM appointments a
+            JOIN patients p ON a.patient_id = p.id
+            JOIN users pu ON p.user_id = pu.id
+            JOIN doctors d ON a.doctor_id = d.id
+            JOIN users du ON d.user_id = du.id
+            JOIN specializations s ON d.specialization_id = s.id
+            WHERE a.id = :id LIMIT 1";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([':id' => $apptId]);
+    $row = $stmt->fetch();
+    return $row ?: null;
+}
+
+/**
+ * Get all contact messages
+ */
+function admin_get_messages(PDO $pdo, string $filter = 'all', string $search = ''): array {
+    $sql = "SELECT * FROM contact_messages WHERE 1=1";
+    $params = [];
+    if ($filter === 'unread') { $sql .= " AND is_read = 0"; }
+    if ($filter === 'read')   { $sql .= " AND is_read = 1"; }
+    if ($search !== '') {
+        $sql .= " AND (name LIKE :n OR email LIKE :e OR subject LIKE :s OR message LIKE :m)";
+        $like = '%' . $search . '%';
+        $params[':n'] = $like; $params[':e'] = $like;
+        $params[':s'] = $like; $params[':m'] = $like;
+    }
+    $sql .= " ORDER BY created_at DESC LIMIT 100";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    return $stmt->fetchAll();
+}
+
+/**
+ * Get single contact message
+ */
+function admin_get_message(PDO $pdo, int $id): ?array {
+    $stmt = $pdo->prepare("SELECT * FROM contact_messages WHERE id = :id LIMIT 1");
+    $stmt->execute([':id' => $id]);
+    $row = $stmt->fetch();
+    return $row ?: null;
+}
