@@ -472,3 +472,77 @@ a { text-decoration: none; }
 }
 /* PHASE 6 – Doctor module tweaks */
 .rx-row input { font-size: 0.85rem; }
+
+/* ============================
+   PHASE 8 – Slot Grid
+   ============================ */
+
+.slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.slot-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border: 2px solid #EAF3F1;
+    border-radius: 10px;
+    cursor: pointer;
+    background: white;
+    transition: all 0.2s ease;
+    position: relative;
+    text-align: center;
+}
+
+.slot-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.slot-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.slot-option:hover:not(.slot-disabled) {
+    border-color: var(--primary-color);
+    background: #F0FBF8;
+}
+
+.slot-option:has(input:checked) {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+}
+
+.slot-option:has(input:checked) .slot-label {
+    color: white;
+}
+
+.slot-disabled {
+    background: #F5F5F5;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.slot-disabled .slot-label {
+    color: #999;
+    text-decoration: line-through;
+}
+
+@media (max-width: 480px) {
+    .slot-grid {
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    }
+    .slot-option {
+        padding: 8px 10px;
+    }
+    .slot-label {
+        font-size: 0.8rem;
+    }
+}
